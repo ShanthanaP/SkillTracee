@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon %}
+{% block title %}500{% endblock %}
+{% block page_title %}Error 500{% endblock %}
+{% block page_context %}Something needs attention{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:620px;margin:40px auto;text-align:center;padding:36px">
+  <div class="feature-icon" style="margin:0 auto 16px;background:var(--amber-soft);color:#8a5a07">
+    {{ icon('alert') }}
+  </div>
+  <h1 class="h2">Something went wrong on our side</h1>
+  <p class="lede" style="margin:10px auto 0">The error has been logged. Nothing you submitted was lost — try the action again, and if it keeps happening, note the time and report it.</p>
+  <div class="row" style="justify-content:center;margin-top:20px">
+    <a class="btn" href="{{ url_for('dashboard.home') if current_user.is_authenticated else url_for('dashboard.landing') }}">Back to safety</a>
+    <a class="btn btn-ghost" href="javascript:history.back()">Go back</a>
+  </div>
+  <p class="tiny muted" style="margin-top:18px">HTTP 500</p>
+</div>
+{% endblock %}

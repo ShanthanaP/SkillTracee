@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon %}
+{% block title %}403{% endblock %}
+{% block page_title %}Error 403{% endblock %}
+{% block page_context %}Something needs attention{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:620px;margin:40px auto;text-align:center;padding:36px">
+  <div class="feature-icon" style="margin:0 auto 16px;background:var(--amber-soft);color:#8a5a07">
+    {{ icon('alert') }}
+  </div>
+  <h1 class="h2">You do not have access to this page</h1>
+  <p class="lede" style="margin:10px auto 0">This area belongs to a different role or account. If you followed a link from somewhere else, go back to your dashboard.</p>
+  <div class="row" style="justify-content:center;margin-top:20px">
+    <a class="btn" href="{{ url_for('dashboard.home') if current_user.is_authenticated else url_for('dashboard.landing') }}">Back to safety</a>
+    <a class="btn btn-ghost" href="javascript:history.back()">Go back</a>
+  </div>
+  <p class="tiny muted" style="margin-top:18px">HTTP 403</p>
+</div>
+{% endblock %}

@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, avatar, level_badge, meter, ring, radar_chart, empty_state %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_context %}Your evidence at a glance{% endblock %}
+
+{% block content %}
+{# ---------- Greeting ---------- #}
+<section class="card card-dark" style="padding:clamp(20px,3vw,30px)">
+  <div class="grid grid-side" style="align-items:center;gap:26px">
+    <div>
+      <span class="eyebrow" style="color:#7ee7c4">Your SkillTrace</span>
+      <h1 class="h1" style="color:#fff;margin-top:10px">
+        {{ current_user.first_name }}, here is what your evidence says today.
+      </h1>
+      <p class="small" style="color:#a9bdd2;margin-top:10px;max-width:58ch">
+        {% if profile.assessed_count %}
+          {{ profile.assessed_count }} of 6 dimensions carry some evidence,
+          {{ profile.demonstrated_count }} of them are demonstrated.
+          {% if profile.growth_areas %}{{ profile.growth_areas[0].label }} is the area with the most room to grow.{% endif %}
+        {% else %}
+          No evidence yet — that is normal on day one. One short assessment or one honest build log
+          is enough to start the profile.
+        {% endif %}
+      </p>
+      <div class="row" style="margin-top:18px">
+        <a class="btn btn-sm" href="{{ url_for('assess.index') }}">{{ icon('pulse') }} Quick assessment</a>
+        <a class="btn btn-ghost btn-sm" href="{{ url_for('challenges.index') }}" style="color:#dbe6f3;border-color:rgba(255,255,255,.25)">Browse challenges</a>
+        <a class="btn btn-ghost btn-sm" href="{{ url_for('profile.index') }}" style="color:#dbe6f3;border-color:rgba(255,255,255,.25)">Full profile</a>
+      </div>
+    </div>
+    <div class="row" style="justify-content:center;gap:22px">
+      <div class="center" style="color:#fff">
+        {{ ring(profile.completion, 112) }}
+        <div class="tiny" style="color:#8ea4bd;margin-top:6px;letter-spacing:.09em;text-transform:uppercase;font-weight:700">Profile depth</div>
+      </div>
+      <div class="stack-sm" style="color:#cfdbea;font-size:.82rem">
+        <div><strong style="color:#fff">{{ profile.verified_evidence|length }}</strong> verified evidence</div>
+        <div><strong style="color:#fff">{{ profile.completed_challenges|length }}</strong> challenges completed</div>
+        <div><strong style="color:#fff">{{ profile.completed_assessments|length }}</strong> assessments finished</div>
+        <div><strong style="color:#fff">{{ progress.done }}/{{ progress.total }}</strong> roadmap steps done</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="grid grid-side" style="margin-top:18px">
+  {# ---------- Left column ---------- #}
+  <div class="stack">
+    {# Recommended challenge #}
+    {% if recommended_challenge %}
+    <section class="card">
+      <div class="card-head">
+        <h2>Recommended next action</h2>
+        <span class="badge badge-teal">Matched to your profile</span>
+      </div>
+      <div class="row" style="align-items:flex-start;gap:14px">
+        <div class="list-icon">{{ icon('tool') }}</div>
+        <div style="flex:1;min-width:0">
+          <h3 class="h3">{{ recommended_challenge.title }}</h3>
+          <p class="small soft" style="margin-top:4px">{{ recommended_challenge.summary }}</p>
+          <div class="row" style="margin-top:10px;gap:8px">
+            <span class="tag">{{ recommended_challenge.difficulty|int }} · {{ ['Foundation','Intermediate','Advanced'][recommended_challenge.difficulty-1] }}</span>
+            <span class="tag">{{ recommended_challenge.estimated_minutes }} min</span>
+            <span class="tag">{{ recommended_challenge.category|replace('-', ' ') }}</span>
+          </div>
+          <a class="btn btn-sm" style="margin-top:12px" href="{{ url_for('challenges.detail', slug=recommended_challenge.slug) }}">
+            Open challenge {{ icon('arrow-right') }}
+          </a>
+        </div>
+      </div>
+    </section>
+    {% else %}
+    <section class="card">
+      {{ empty_state("Nothing recommended right now",
+                     "Complete an assessment or a challenge and the roadmap will pick the next step for you.",
+                     "compass", url_for('challenges.index'), "Browse challenges") }}
+    </section>
+    {% endif %}
+
+    {# Roadmap next steps #}
+    <section class="card">
+      <div class="card-head">
+        <h2>Your next three steps</h2>
+        <a class="btn-quiet" href="{{ url_for('roadmap.index') }}">Full roadmap →</a>
+      </div>
+      {% if next_steps %}
+        <div class="stack-sm">
+          {% for item in next_steps %}
+            <div class="list-row" style="border-bottom:1px solid var(--line);padding:10px 0">
+              <div class="list-icon" style="background:var(--cyan-soft);color:#0c6a76">{{ icon('route') }}</div>
+              <div class="list-body">
+                <div class="list-title">{{ item.title }}</div>
+                <div class="list-meta">{{ item.reason|truncate(150) }}</div>
+              </div>
+              <a class="btn btn-ghost btn-sm" href="{{ item.link_url or url_for('roadmap.index') }}">Open</a>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="small muted">No roadmap steps yet — they appear once there is evidence to work from.</p>
+      {% endif %}
+    </section>
+
+    {# Dimension bars #}
+    <section class="card">
+      <div class="card-head">
+        <h2>Skill development</h2>
+        <a class="btn-quiet" href="{{ url_for('profile.index') }}">Why these numbers? →</a>
+      </div>
+      <div class="stack-sm">
+        {% for dim in profile.dimensions %}
+          <div class="row" style="gap:12px">
+            <span class="small" style="width:158px;flex:0 0 158px">{{ dim.label }}</span>
+            <div style="flex:1">{{ meter(dim.score, dim.colour, 7) }}</div>
+            <span style="width:64px;text-align:right">{{ level_badge(dim.level) }}</span>
+          </div>
+        {% endfor %}
+      </div>
+      <p class="tiny muted" style="margin-top:12px">
+        Bars show evidence strength, not intelligence. Grey rows have no evidence yet.
+      </p>
+    </section>
+  </div>
+
+  {# ---------- Right column ---------- #}
+  <div class="stack">
+    <section class="card" style="padding:16px">
+      <div class="card-head" style="margin-bottom:6px">
+        <h2>Profile shape</h2>
+        <span class="tiny muted">{{ profile.assessed_count }}/6 assessed</span>
+      </div>
+      {{ radar_chart(profile) }}
+      <div class="row" style="gap:6px;justify-content:center;margin-top:4px">
+        {% for dim in profile.dimensions[:3] %}
+          <span class="badge badge-{{ 'teal' if dim.level == 'demonstrated' else ('amber' if dim.level == 'developing' else ('info' if dim.level == 'insufficient' else 'muted')) }}">{{ dim.short }}</span>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if mentors %}
+    <section class="card">
+      <div class="card-head">
+        <h2>Suggested mentors</h2>
+        <a class="btn-quiet" href="{{ url_for('mentors.index') }}">All →</a>
+      </div>
+      <div class="stack-sm">
+        {% for row in mentors %}
+          <div class="list-row" style="padding:10px 0">
+            {{ avatar(row.mentor, "sm") }}
+            <div class="list-body">
+              <div class="list-title">{{ row.mentor.name }}</div>
+              <div class="list-meta">{{ row.profile.professional_role }}</div>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="{{ url_for('mentors.detail', mentor_id=row.mentor.id) }}">View</a>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if opportunities %}
+    <section class="card">
+      <div class="card-head">
+        <h2>Opportunities worth a look</h2>
+        <a class="btn-quiet" href="{{ url_for('opportunities.index') }}">All →</a>
+      </div>
+      <div class="stack-sm">
+        {% for row in opportunities %}
+          <div style="padding:9px 0;border-bottom:1px solid var(--line)">
+            <div class="opp-type">{{ row.opportunity.opp_type }}</div>
+            <div class="list-title">{{ row.opportunity.title }}</div>
+            <div class="list-meta">{{ row.reason|truncate(110) }}</div>
+          </div>
+        {% endfor %}
+      </div>
+      <p class="tiny muted" style="margin-top:10px">Sample catalogue — not live listings.</p>
+    </section>
+    {% endif %}
+
+    <section class="card">
+      <div class="card-head"><h2>Recent activity</h2></div>
+      {% if recent %}
+        <div class="timeline">
+          {% for activity in recent %}
+            <div class="timeline-item">
+              <div class="timeline-title">{{ activity.summary }}</div>
+              <div class="timeline-meta">{{ activity.created_at|ago }}</div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="small muted">Your activity will appear here as you use SkillTrace.</p>
+      {% endif %}
+    </section>
+
+    {% if pending_requests or active_mentorships %}
+    <section class="card">
+      <div class="card-head"><h2>Mentorship</h2></div>
+      <div class="stack-sm">
+        {% for request in active_mentorships %}
+          <div class="callout callout-teal">
+            {{ icon('users') }}
+            <div>
+              <strong>{{ request.mentor.name }}</strong> accepted your mentorship request.
+              <a href="{{ url_for('mentors.requests_view') }}">Track it</a>
+            </div>
+          </div>
+        {% endfor %}
+        {% for request in pending_requests %}
+          <div class="callout callout-quiet">
+            {{ icon('clock') }}
+            <div>Waiting for <strong>{{ request.mentor.name }}</strong> to respond.
+              <a href="{{ url_for('mentors.requests_view') }}">See status</a></div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon %}
+{% block title %}Discover the skill nobody sees{% endblock %}
+
+{% block public %}
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-eyebrow">{{ icon('spark') }} KG HackForge · Problem statement 9</span>
+      <h1>The skill nobody sees,<br><em>made visible.</em></h1>
+      <p class="lede">
+        Marks and résumés miss most of what students can actually do. SkillTrace finds hidden
+        ability through practical tasks, builds an evidence-based skill profile, and connects
+        demonstrated strengths to mentors and real opportunities.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="{{ url_for('auth.register') }}">{{ icon('arrow-right') }} Create your profile</a>
+        <a class="btn btn-ghost" href="{{ url_for('auth.login') }}" style="color:#e7eef7;border-color:rgba(255,255,255,.25)">Explore a demo account</a>
+      </div>
+      <div class="hero-strip">
+        <div class="stat"><span class="stat-value">6</span><span class="stat-label">Skill dimensions</span></div>
+        <div class="stat"><span class="stat-value">4</span><span class="stat-label">Entry experiences</span></div>
+        <div class="stat"><span class="stat-value">59</span><span class="stat-label">Adaptive questions</span></div>
+        <div class="stat"><span class="stat-value">16</span><span class="stat-label">Practical challenges</span></div>
+      </div>
+    </div>
+    <div class="hero-panel" aria-hidden="true">
+      <div class="hero-panel-title">A profile built from evidence</div>
+      {% for row in [["Technical", 72, "#2FD3A5"], ["Problem solving", 64, "#57C7E3"], ["Communication", 38, "#F2B457"], ["Creative", 29, "#C79BF0"], ["Research", 46, "#8FA8F5"], ["Execution", 68, "#F58C7D"]] %}
+        <div class="hero-dim">
+          <span>{{ row[0] }}</span>
+          <div class="meter dark"><span style="width: {{ row[1] }}%;background: {{ row[2] }}"></span></div>
+        </div>
+      {% endfor %}
+      <div class="row" style="margin-top:16px;gap:8px">
+        <span class="badge badge-dark">Demonstrated</span>
+        <span class="badge badge-dark">Developing</span>
+        <span class="badge badge-dark">Not yet assessed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="journey">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="eyebrow">The journey</span>
+      <h2>From undiscovered ability to a real opportunity</h2>
+      <p>Most platforms stop at a quiz or a portfolio upload. SkillTrace connects six steps into one
+         loop, and every step adds evidence to the same profile.</p>
+    </div>
+    <div class="journey reveal">
+      <div class="journey-step"><h3>Discovery</h3><p>Interests and hobbies suggest where to look — never as proof of skill.</p></div>
+      <div class="journey-step"><h3>Demonstration</h3><p>Adaptive questions and practical challenges produce observable evidence.</p></div>
+      <div class="journey-step"><h3>Verification</h3><p>Uploads are checked with follow-up questions before they count.</p></div>
+      <div class="journey-step"><h3>Profile</h3><p>Six dimensions, with confidence, gaps and dates — not one talent score.</p></div>
+      <div class="journey-step"><h3>Development</h3><p>A roadmap where every step explains why it was recommended.</p></div>
+      <div class="journey-step"><h3>Connection</h3><p>Mentors, opportunities and collaborators matched to demonstrated skills.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features" style="background:var(--ivory-deep)">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="eyebrow">What makes it different</span>
+      <h2>Evidence first, encouragement always</h2>
+      <p>Four different ways to start, one honest profile underneath.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="feature-card reveal">
+        <div class="feature-icon">{{ icon('compass') }}</div>
+        <h3>Exploration-first</h3>
+        <p>Don’t know what you are good at? Describe what you enjoy, get suggested directions, and
+           find out by doing a mini-challenge. Interest is never treated as ability.</p>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-icon">{{ icon('pulse') }}</div>
+        <h3>Assessment-first</h3>
+        <p>A rule-based adaptive assessment that moves difficulty up after two correct answers and
+           eases it when you struggle — then shows the competencies it actually tested.</p>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-icon">{{ icon('upload') }}</div>
+        <h3>Evidence-first</h3>
+        <p>Have work to show? Submit files and links, explain your own contribution, and answer
+           follow-up questions. An upload alone is never accepted as proof.</p>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-icon">{{ icon('radar') }}</div>
+        <h3>Multidimensional profile</h3>
+        <p>Technical, problem solving, communication, creative, research and execution — each with
+           evidence strength, development areas and a date.</p>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-icon">{{ icon('route') }}</div>
+        <h3>Roadmap with reasons</h3>
+        <p>Every recommended step explains why it exists and what evidence it will add. Progress is
+           tracked, not assumed.</p>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-icon">{{ icon('users') }}</div>
+        <h3>Human connection, by consent</h3>
+        <p>Mentors, peers and opportunities are suggested with an explanation. Every request needs
+           acceptance — nothing is granted automatically.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner grid grid-side" style="align-items:center">
+    <div class="reveal">
+      <span class="eyebrow">Honest by design</span>
+      <h2 class="h1" style="margin-top:12px">We tell you what the assessment can and cannot do</h2>
+      <p class="lede" style="margin-top:12px">
+        This prototype uses rule-based adaptive question selection — not machine learning, and not a
+        statistically validated adaptive test. Written answers are scored with a published keyword
+        rubric. Every result screen lists the competencies tested and the limits of the method.
+      </p>
+      <div class="stack-sm" style="margin-top:18px">
+        <div class="callout callout-teal">{{ icon('check') }} <div>Every dimension shows how strong the evidence is, and when it was last updated.</div></div>
+        <div class="callout">{{ icon('info') }} <div>A weak result is labelled “developing” with a next step — never a permanent label.</div></div>
+        <div class="callout callout-amber">{{ icon('alert') }} <div>Sample mentors, students and opportunities are labelled demonstration data.</div></div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <div class="card-head">
+        <h3>Demo accounts in this build</h3>
+        <span class="badge badge-muted">Demonstration</span>
+      </div>
+      <p class="small soft" style="margin-bottom:12px">
+        Seeded sample profiles so the matching and profile features can be explored immediately.
+        These are not real people.
+      </p>
+      <div class="stack-sm">
+        {% for user in demo_users %}
+          <div class="demo-row">
+            <span class="avatar sm">{{ user.initials }}</span>
+            <div style="min-width:0">
+              <div class="list-title">{{ user.name }}</div>
+              <div class="list-meta">{{ user.headline }}</div>
+            </div>
+            <span class="badge badge-{{ 'info' if user.role == 'mentor' else 'muted' }}" style="margin-left:auto">{{ user.role }}</span>
+          </div>
+        {% endfor %}
+      </div>
+      <a class="btn btn-ghost btn-sm btn-full" style="margin-top:14px" href="{{ url_for('auth.login') }}">
+        See the sign-in page for credentials
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:linear-gradient(160deg,var(--navy-800),var(--navy-950));color:#dbe6f3">
+  <div class="section-inner center" style="max-width:720px">
+    <h2 class="display" style="font-size:clamp(1.7rem,1.2rem+1.6vw,2.4rem);color:#fff">
+      “Don’t just ask people what they are good at. Give them a chance to show it.”
+    </h2>
+    <p style="color:#a9bdd2;margin-top:14px">
+      Built for KG HackForge problem statement 9 — The Skill Nobody Sees: Discovering Hidden Student Potential.
+    </p>
+    <div class="row" style="justify-content:center;margin-top:22px">
+      <a class="btn" href="{{ url_for('auth.register') }}">Create your SkillTrace</a>
+      <a class="btn btn-ghost" href="{{ url_for('auth.login') }}" style="color:#e7eef7;border-color:rgba(255,255,255,.25)">Sign in</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

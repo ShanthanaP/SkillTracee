@@ -1,0 +1,17 @@
+<header class="public-nav">
+  <a class="brand" href="{{ url_for('dashboard.landing') }}">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c2.4-.8 2.8-5.6 5.2-7.2s4 2.4 5.6.8S16.6 7.6 18.2 6.8" fill="none" stroke="#04231b" stroke-width="2.2" stroke-linecap="round"/><circle cx="4" cy="18" r="1.9" fill="#04231b"/><circle cx="19" cy="6.5" r="1.5" fill="#04231b"/></svg>
+    </span>
+    <span>
+      <span class="brand-name">SkillTrace</span>
+      <span class="brand-tag">Discover · Develop · Connect</span>
+    </span>
+  </a>
+  <nav class="public-nav-links" aria-label="Site">
+    <a href="#journey" class="hide-sm">How it works</a>
+    <a href="#features" class="hide-sm">Features</a>
+    <a href="{{ url_for('auth.login') }}">Sign in</a>
+    <a class="btn btn-sm" href="{{ url_for('auth.register') }}">Create account</a>
+  </nav>
+</header>
